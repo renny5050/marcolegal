@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferremax C.A. | Inicio</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="/img/logo_ferremax.png" alt="Ferremax C.A.">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/" class="active">Comprar</a></li>
+                <li><a href="/quienes-somos">Quiénes Somos</a></li>
+                <li><a href="/contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+    <% if (usuario) { %>
+        <span style="margin-right: 15px; font-weight: bold;">Hola, <%= usuario.nombre %></span>
+        <% if (usuario.rol === 'admin') { %>
+            <a href="/admin/productos/crear" class="btn-outline">Panel Admin</a>
+        <% } %>
+        <a href="/logout" class="btn-logout">Salir</a>
+    <% } else { %>
+        <a href="/login" class="btn-outline">Iniciar Sesión</a>
+    <% } %>
+    <a href="/carrito" class="btn-primary">🛒 Carrito</a>
+</div>
+    </header>
+
+    <section class="hero">
+        <h1>Conectándote con las <span>herramientas que necesitas</span></h1>
+        <p style="color: var(--primary-gray); margin-bottom: 40px;">Calidad, resistencia y el mejor precio para tus proyectos.</p>
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Buscar herramientas, materiales, marcas...">
+            <button type="submit">🔍</button>
+        </div>
+    </section>
+
+    <main class="productos-container">
+        <% if(productos && productos.length > 0) { %>
+            <% productos.forEach(producto => { %>
+                <article class="card-producto">
+    <img src="<%= producto.imagen_url %>" alt="<%= producto.nombre %>">
+    <div class="precio-badge">
+        Bs. <%= producto.precio_final %>
+    </div>
+    <h3><%= producto.nombre %></h3>
+    <p class="iva-text">Base: Bs. <%= producto.precio_base %> + IVA: Bs. <%= producto.iva %></p>
+    <p style="font-size: 0.9rem; color: var(--primary-gray); margin: 10px 0;">
+        <%= producto.descripcion %>
+    </p>
+    
+    <form action="/carrito/agregar" method="POST" style="margin-top: 15px;">
+    <!-- Datos ocultos -->
+    <input type="hidden" name="producto_id" value="<%= producto.id %>">
+    <input type="hidden" name="nombre" value="<%= producto.nombre %>">
+    <input type="hidden" name="precio" value="<%= producto.precio_final %>">
+    
+    <!-- NUEVO: Selector de Cantidad -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <label for="cantidad-<%= producto.id %>" style="color: var(--primary-gray); font-size: 0.9rem; font-weight: bold;">
+            Cantidad:
+        </label>
+        <input type="number" id="cantidad-<%= producto.id %>" name="cantidad" value="1" min="1" max="<%= producto.stock %>" style="width: 80px; padding: 8px; border: 1px solid #ddd; border-radius: 10px; text-align: center; outline: none; font-size: 1rem;">
+    </div>
+
+    <button type="submit" class="btn-primary" style="width: 100%;">Agregar al Carrito</button>
+</form>
+
+    <% if (usuario && usuario.rol === 'admin') { %>
+        <form action="/admin/productos/eliminar/<%= producto.id %>" method="POST" style="margin-top: 10px;" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este producto permanentemente del catálogo?');">
+            <button type="submit" class="btn-primary" style="width: 100%; background-color: #dc3545; border-color: #dc3545;">
+                🗑️ Eliminar Producto
+            </button>
+        </form>
+    <% } %>
+</article>
+            <% }) %>
+        <% } else { %>
+            <p>No hay productos disponibles en este momento.</p>
+        <% } %>
+    </main>
+
+</body>
+</html>

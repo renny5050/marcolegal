@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras | Ferremax</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="/img/logo_ferremax.png" alt="Ferremax C.A.">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Comprar</a></li>
+                <li><a href="/quienes-somos">Quiénes Somos</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <% if (usuario) { %>
+                <span style="margin-right: 15px; font-weight: bold;">Hola, <%= usuario.nombre %></span>
+                <a href="/logout" class="nav-link" style="color: red;">Salir</a>
+            <% } else { %>
+                <a href="/login" class="btn-outline">Iniciar Sesión</a>
+            <% } %>
+        </div>
+    </header>
+
+    <main style="padding: 40px 5%; max-width: 900px; margin: auto;">
+        <h2 style="color: var(--primary-blue); margin-bottom: 20px;">Tu Carrito de Compras</h2>
+        
+        <div style="background: var(--white); padding: 30px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+            <% if(carritoItems && carritoItems.length > 0) { %>
+                <!-- Aquí se renderizarán los productos cuando conectemos la lógica -->
+                <ul style="list-style: none;">
+                    <% carritoItems.forEach(item => { %>
+                        <li style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee;">
+                            <span><%= item.nombre %> (x<%= item.cantidad %>)</span>
+                            <strong>$ <%= item.precio_total %></strong>
+                        </li>
+                    <% }) %>
+                </ul>
+                <div style="text-align: right; margin-top: 20px;">
+    <h3>Total a Pagar: $ <%= total %></h3>
+    
+    <form action="/carrito/checkout" method="POST" style="display: inline-block;">
+        <button type="submit" class="btn-primary" style="margin-top: 15px;">Generar Recibo de Venta</button>
+    </form>
+</div>
+            <% } else { %>
+                <!-- Vista cuando no hay productos (Estado actual) -->
+                <div style="text-align: center; padding: 40px 0;">
+                    <h3 style="color: var(--primary-gray);">Tu carrito está vacío</h3>
+                    <p style="margin-top: 10px; margin-bottom: 25px; color: var(--primary-blue);">¡Descubre nuestras herramientas y añade lo que necesites para tu proyecto!</p>
+                    <a href="/" class="btn-primary">Ir a la tienda</a>
+                </div>
+            <% } %>
+        </div>
+    </main>
+
+</body>
+</html>

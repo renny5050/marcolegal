@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | Ferremax</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h2 style="color: var(--primary-blue);">Crear Cuenta</h2>
+            <p style="color: var(--primary-gray); margin-bottom: 20px;">Únete a Ferremax C.A.</p>
+            
+            <% if (typeof error !== 'undefined' && error) { %>
+                <p style="color: red; font-size: 0.9rem; margin-bottom: 15px;"><%= error %></p>
+            <% } %>
+
+            <form action="/registro" method="POST">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" name="nombre" class="form-control" placeholder="Ej. Juan Pérez" required>
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" name="email" class="form-control" placeholder="tucorreo@ejemplo.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" name="password" class="form-control" placeholder="Mínimo 6 caracteres" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Registrarme</button>
+            </form>
+            
+            <div class="auth-links" style="margin-top: 25px;">
+                ¿Ya tienes cuenta? <a href="/login" style="font-weight: bold;">Inicia Sesión aquí</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

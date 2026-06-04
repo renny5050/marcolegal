@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Portal Administrativo | Ferremax</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body style="background-color: var(--primary-blue);"> <!-- Fondo azul para diferenciarlo radicalmente -->
+    <div class="auth-wrapper">
+        <div class="auth-card admin-card">
+            <h2 style="color: var(--primary-blue);">Ferremax ADMIN</h2>
+            <p style="color: var(--primary-gray); margin-bottom: 20px;">Acceso exclusivo para personal</p>
+            
+            <% if (error) { %>
+                <p style="color: red; font-size: 0.9rem; margin-bottom: 15px;"><%= error %></p>
+            <% } %>
+
+            <form action="/admin/login" method="POST">
+                <div class="form-group">
+                    <label>Correo Corporativo</label>
+                    <input type="email" name="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Entrar al Sistema</button>
+            </form>
+            <div class="auth-links">
+                <a href="/">&larr; Volver a la Tienda</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
